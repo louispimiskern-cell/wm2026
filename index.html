@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WM26 Tipp">
+<title>WM 2026 · Tageswettanalyse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body {
+  font-family: 'Albert Sans', system-ui, sans-serif;
+  background: #0a0e1a;
+  color: #f1f5f9;
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: env(safe-area-inset-top);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+.app { max-width: 640px; margin: 0 auto; padding: 16px; }
+header.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 4px 24px;
+}
+.brand {
+  font-family: 'Saira Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-flag {
+  display: inline-flex; flex-direction: column; height: 18px; width: 28px;
+  border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+}
+.brand-flag span { flex: 1; }
+.brand-flag span:nth-child(1) { background: #000; }
+.brand-flag span:nth-child(2) { background: #dd0000; }
+.brand-flag span:nth-child(3) { background: #ffce00; }
+.brand-tag {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 11px; padding: 4px 8px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+}
+.icon-btn {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #94a3b8;
+  transition: all 0.15s;
+}
+.icon-btn:hover, .icon-btn:active { background: rgba(255,255,255,0.08); color: #f1f5f9; }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* Date Banner */
+.date-banner {
+  background: linear-gradient(180deg, #131826, #0f1421);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.date-banner .date-label {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.date-banner .date-value {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.match-status {
+  display: flex; align-items: center; gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.match-status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.match-status-dot.active { background: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.6); animation: pulse 2s infinite; }
+.match-status-dot.inactive { background: #475569; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.match-status-text { font-size: 14px; color: #cbd5e1; }
+.match-status-text strong { color: #f1f5f9; font-weight: 600; }
+
+/* Cards */
+.card {
+  background: #131826;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card h2 .step-num {
+  width: 22px; height: 22px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  color: #0a0e1a;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3), 0 4px 14px rgba(245, 158, 11, 0.25);
+}
+.btn-primary:hover { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 6px 20px rgba(245, 158, 11, 0.4); }
+.btn-secondary {
+  background: rgba(255,255,255,0.05);
+  color: #f1f5f9;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); }
+.btn-success {
+  background: linear-gradient(180deg, #10b981, #059669);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn svg { width: 18px; height: 18px; }
+
+/* Match List */
+.matches-list { display: flex; flex-direction: column; gap: 10px; }
+.match-row {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.match-row.is-germany {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.04);
+}
+.match-row-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px;
+}
+.match-time {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 13px;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+.match-stage { font-size: 11px; color: #64748b; }
+.match-teams { font-size: 15px; font-weight: 500; }
+.match-teams .vs { color: #64748b; margin: 0 6px; }
+.match-odds {
+  display: flex; gap: 8px; margin-top: 8px;
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 12px;
+}
+.odd { padding: 3px 8px; background: rgba(255,255,255,0.04); border-radius: 4px; color: #cbd5e1; }
+.odd strong { color: #f59e0b; }
+
+/* Prompt Preview */
+.prompt-preview {
+  background: #0a0e1a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 14px;
+  max-height: 180px;
+  overflow-y: auto;
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prompt-actions { display: flex; gap: 10px; }
+.prompt-actions .btn { flex: 1; }
+
+/* Analysis Input */
+.analysis-input {
+  width: 100%;
+  min-height: 200px;
+  background: #0a0e1a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: 'Albert Sans', sans-serif;
+  font-size: 14px;
+  color: #f1f5f9;
+  line-height: 1.55;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.analysis-input:focus {
+  outline: none;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.analysis-input::placeholder { color: #475569; }
+
+/* Analysis Result */
+.analysis-result {
+  background: linear-gradient(180deg, #131826, #0f1421);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 14px;
+  padding: 20px;
+}
+.analysis-result h2 {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.analysis-result h3 {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f59e0b;
+  margin: 18px 0 10px;
+}
+.analysis-result h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  color: #cbd5e1;
+}
+.analysis-result p, .analysis-result li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+.analysis-result ul, .analysis-result ol {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+.analysis-result strong { color: #f1f5f9; font-weight: 600; }
+.analysis-result code {
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.analysis-result table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.analysis-result th, .analysis-result td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.analysis-result th {
+  font-family: 'Saira Condensed', sans-serif;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.result-actions {
+  display: flex; gap: 10px; margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.result-actions .btn { flex: 1; }
+
+/* Loading */
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 20px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(245, 158, 11, 0.2);
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Empty State */
+.empty-state {
+  text-align: center; padding: 40px 20px; color: #64748b;
+}
+.empty-state .emoji { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state h3 { font-family: 'Saira Condensed', sans-serif; font-size: 18px; color: #94a3b8; margin-bottom: 6px; }
+.empty-state p { font-size: 14px; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none;
+  align-items: flex-end; justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.active { display: flex; }
+.modal {
+  background: #131826;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  max-width: 600px; width: 100%;
+  max-height: 85vh; overflow-y: auto;
+  padding: 24px;
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.modal h2 {
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.modal-section { margin-bottom: 18px; }
+.modal-section label {
+  display: block;
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+.modal-section input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0a0e1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.modal-section input:focus { outline: none; border-color: rgba(245, 158, 11, 0.4); }
+.modal-section .hint {
+  font-size: 12px; color: #64748b; margin-top: 6px;
+}
+.modal-section .hint a { color: #f59e0b; text-decoration: none; }
+.modal-section .hint a:hover { text-decoration: underline; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: #1c2230;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #f1f5f9;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Date Picker */
+.date-picker-row {
+  display: flex; gap: 8px; margin-top: 10px;
+  font-size: 12px;
+}
+.date-picker-row input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #cbd5e1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+}
+.date-picker-row button {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #f59e0b;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Saira Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 30px 16px 20px;
+  color: #475569;
+  font-size: 12px;
+}
+.app-footer a { color: #64748b; text-decoration: none; }
+
+@media (max-width: 480px) {
+  .brand { font-size: 18px; }
+  .date-banner .date-value { font-size: 24px; }
+  .card { padding: 16px; }
+  .btn { font-size: 14px; padding: 12px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-flag"><span></span><span></span><span></span></span>
+      WM 2026
+      <span class="brand-tag">Tipp</span>
+    </div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Einstellungen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Date / Status Banner -->
+  <div class="date-banner">
+    <div class="date-label" id="dateLabel">Heute</div>
+    <div class="date-value" id="dateValue">—</div>
+    <div class="match-status">
+      <span class="match-status-dot" id="statusDot"></span>
+      <span class="match-status-text" id="statusText">Wird geladen...</span>
+    </div>
+    <div class="date-picker-row">
+      <input type="date" id="customDate" aria-label="Anderes Datum wählen">
+      <button id="setCustomDate">Datum setzen</button>
+      <button id="resetDate" style="background:rgba(255,255,255,0.05);color:#94a3b8;border-color:rgba(255,255,255,0.1)">Heute</button>
+    </div>
+  </div>
+
+  <!-- Step 1: Fetch Live Data -->
+  <div class="card" id="fetchCard">
+    <h2><span class="step-num">1</span> Tagesdaten</h2>
+    <div id="fetchContent">
+      <p style="font-size: 14px; color: #94a3b8; margin-bottom: 14px; line-height: 1.5;">
+        Lade Spielplan, Quoten, Wetter und Team-Statistiken für den ausgewählten Tag.
+      </p>
+      <button class="btn btn-primary" id="fetchBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Live-Daten abrufen
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 2: Show Matches & Generate Prompt -->
+  <div class="card" id="matchesCard" style="display:none">
+    <h2><span class="step-num">2</span> Spiele heute</h2>
+    <div class="matches-list" id="matchesList"></div>
+    <div style="margin-top: 16px;">
+      <h4 style="font-family: 'Saira Condensed', sans-serif; font-size: 12px; color: #94a3b8; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">Prompt für Claude</h4>
+      <div class="prompt-preview" id="promptPreview"></div>
+      <div class="prompt-actions">
+        <button class="btn btn-primary" id="copyPromptBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Prompt kopieren
+        </button>
+        <button class="btn btn-secondary" id="openClaudeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Claude.ai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Paste Analysis -->
+  <div class="card" id="pasteCard" style="display:none">
+    <h2><span class="step-num">3</span> Antwort einfügen</h2>
+    <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px; line-height: 1.5;">
+      Füge die Analyse-Antwort aus Claude.ai hier ein (Markdown wird automatisch formatiert).
+    </p>
+    <textarea class="analysis-input" id="analysisInput" placeholder="# Tipp für heute&#10;&#10;Hier die komplette Antwort von Claude einfügen..."></textarea>
+    <button class="btn btn-success" id="renderBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Analyse anzeigen
+    </button>
+  </div>
+
+  <!-- Step 4: Render Analysis -->
+  <div class="analysis-result" id="resultCard" style="display:none">
+    <h2 style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:28px">🎯</span>
+      Tipp des Tages
+    </h2>
+    <div id="resultMeta" style="font-size: 12px; color: #94a3b8; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.06);"></div>
+    <div id="resultContent"></div>
+    <div class="result-actions">
+      <button class="btn btn-secondary" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Teilen
+      </button>
+      <button class="btn btn-secondary" id="saveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        Speichern
+      </button>
+    </div>
+  </div>
+
+  <!-- History Card -->
+  <div class="card" id="historyCard" style="display:none">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;margin-right:4px"><polyline points="12 8 12 12 14 14"/><circle cx="12" cy="12" r="10"/></svg>
+      Verlauf
+    </h2>
+    <div id="historyList"></div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Erstellt mit ⚽ + 🤖 · Keine Wett-Empfehlung, nur Datenanalyse zu Unterhaltungszwecken.</p>
+  </footer>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h2>Einstellungen</h2>
+
+    <div class="modal-section">
+      <label>football-data.org API Key</label>
+      <input type="text" id="footballDataKey" placeholder="z.B. abc123...">
+      <p class="hint">Kostenloser Key bei <a href="https://www.football-data.org/client/register" target="_blank" rel="noopener">football-data.org/register</a> · WM 2026 Spielplan & Statistiken</p>
+    </div>
+
+    <div class="modal-section">
+      <label>The Odds API Key</label>
+      <input type="text" id="oddsApiKey" placeholder="z.B. xyz789...">
+      <p class="hint">Kostenloser Key bei <a href="https://the-odds-api.com/" target="_blank" rel="noopener">the-odds-api.com</a> · Bookmaker-Quoten (500 Aufrufe / Monat)</p>
+    </div>
+
+    <div class="modal-section">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+        <input type="checkbox" id="showHistoryToggle" style="width:auto">
+        <span style="font-family:'Albert Sans',sans-serif;font-size:14px;text-transform:none;letter-spacing:normal;color:#cbd5e1">Verlauf anzeigen</span>
+      </label>
+    </div>
+
+    <p style="font-size:11px;color:#64748b;margin-bottom:16px;line-height:1.5">
+      ℹ️ Alle Keys werden nur in deinem Browser gespeichert (LocalStorage), niemals an externe Server gesendet außer die jeweilige API.
+    </p>
+
+    <button class="btn btn-primary" id="saveSettingsBtn">Speichern & Schließen</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================================
+// CONFIG & STATE
+// ============================================================================
+const CONFIG = {
+  competition: 'WC', // FIFA World Cup
+  sportKey: 'soccer_fifa_world_cup',
+  germanyTeamId: 759, // football-data.org ID für Deutschland
+  germanyTeamName: 'Germany',
+  germanyTeamNameDE: 'Deutschland',
+};
+
+const STORAGE_KEYS = {
+  footballData: 'wm26_footballDataKey',
+  oddsApi: 'wm26_oddsApiKey',
+  showHistory: 'wm26_showHistory',
+  history: 'wm26_history',
+  lastAnalysis: 'wm26_lastAnalysis',
+};
+
+let state = {
+  currentDate: new Date(),
+  matches: [],
+  germanyMatch: null,
+  oddsData: [],
+  weatherData: null,
+  prompt: '',
+  analysis: null,
+};
+
+// ============================================================================
+// UTILS
+// ============================================================================
+function formatDate(date, format = 'long') {
+  const opts = format === 'long'
+    ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
+    : { day: '2-digit', month: '2-digit', year: 'numeric' };
+  return date.toLocaleDateString('de-DE', opts);
+}
+
+function formatTime(date) {
+  return date.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+
+function isoDate(date) {
+  return date.toISOString().split('T')[0];
+}
+
+function showToast(msg, duration = 2500) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+function isGermanyMatch(match) {
+  const home = (match.homeTeam?.name || '').toLowerCase();
+  const away = (match.awayTeam?.name || '').toLowerCase();
+  return home.includes('germany') || away.includes('germany') ||
+         home.includes('deutschland') || away.includes('deutschland');
+}
+
+// ============================================================================
+// API CALLS
+// ============================================================================
+async function fetchMatches(date) {
+  const key = localStorage.getItem(STORAGE_KEYS.footballData);
+  if (!key) {
+    throw new Error('Bitte zuerst football-data.org API-Key in Einstellungen eintragen.');
+  }
+  const dateStr = isoDate(date);
+  const url = `https://api.football-data.org/v4/competitions/${CONFIG.competition}/matches?dateFrom=${dateStr}&dateTo=${dateStr}`;
+
+  const res = await fetch(url, {
+    headers: { 'X-Auth-Token': key }
+  });
+
+  if (!res.ok) {
+    if (res.status === 403) throw new Error('API-Key ungültig oder Plan reicht nicht aus.');
+    if (res.status === 429) throw new Error('API-Limit erreicht. Bitte später erneut versuchen.');
+    throw new Error(`Spielplan-API Fehler: ${res.status}`);
+  }
+
+  const data = await res.json();
+  return data.matches || [];
+}
+
+async function fetchOdds() {
+  const key = localStorage.getItem(STORAGE_KEYS.oddsApi);
+  if (!key) return []; // Quoten sind optional
+
+  const url = `https://api.the-odds-api.com/v4/sports/${CONFIG.sportKey}/odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey=${key}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.warn('Odds API Fehler:', res.status);
+      return [];
+    }
+    return await res.json();
+  } catch (e) {
+    console.warn('Odds fetch failed:', e);
+    return [];
+  }
+}
+
+async function fetchWeather(lat, lon, date) {
+  const dateStr = isoDate(date);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,windspeed_10m&start_date=${dateStr}&end_date=${dateStr}&timezone=auto`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    console.warn('Weather fetch failed:', e);
+    return null;
+  }
+}
+
+// ============================================================================
+// VENUE COORDINATES (WM 2026 Stadien - approximativ)
+// ============================================================================
+const VENUES = {
+  'AT&T Stadium': { lat: 32.747, lon: -97.092 }, // Arlington
+  'BC Place': { lat: 49.276, lon: -123.111 }, // Vancouver
+  'Estadio Akron': { lat: 20.681, lon: -103.461 }, // Guadalajara
+  'Estadio Azteca': { lat: 19.302, lon: -99.150 }, // Mexico City
+  'Estadio BBVA': { lat: 25.668, lon: -100.244 }, // Monterrey
+  'Gillette Stadium': { lat: 42.090, lon: -71.264 }, // Boston/Foxborough
+  'Hard Rock Stadium': { lat: 25.957, lon: -80.238 }, // Miami
+  'Levi\'s Stadium': { lat: 37.402, lon: -121.969 }, // San Francisco
+  'Lincoln Financial Field': { lat: 39.900, lon: -75.167 }, // Philadelphia
+  'Lumen Field': { lat: 47.595, lon: -122.331 }, // Seattle
+  'Mercedes-Benz Stadium': { lat: 33.755, lon: -84.401 }, // Atlanta
+  'MetLife Stadium': { lat: 40.812, lon: -74.077 }, // New York/New Jersey
+  'NRG Stadium': { lat: 29.685, lon: -95.411 }, // Houston
+  'Rose Bowl': { lat: 34.161, lon: -118.167 }, // Los Angeles
+  'SoFi Stadium': { lat: 33.953, lon: -118.339 }, // Los Angeles
+  'Toronto Stadium': { lat: 43.633, lon: -79.418 }, // Toronto
+  'default': { lat: 40.7128, lon: -74.0060 } // NYC fallback
+};
+
+function findVenueCoords(venueName) {
+  if (!venueName) return VENUES.default;
+  const key = Object.keys(VENUES).find(v =>
+    venueName.toLowerCase().includes(v.toLowerCase()) ||
+    v.toLowerCase().includes(venueName.toLowerCase())
+  );
+  return VENUES[key] || VENUES.default;
+}
+
+// ============================================================================
+// PROMPT GENERATION
+// ============================================================================
+function generatePrompt() {
+  const { currentDate, matches, germanyMatch, oddsData, weatherData } = state;
+  const dateStr = formatDate(currentDate);
+
+  let prompt = `# WM 2026 Wettanalyse für ${dateStr}\n\n`;
+  prompt += `Du bist ein erfahrener Fußball-Analyst und Wett-Stratege. Erstelle für mich heute einen Wett-Tipp basierend auf den folgenden Live-Daten.\n\n`;
+
+  prompt += `## Deutschland-Spiel heute\n`;
+  if (germanyMatch) {
+    const home = germanyMatch.homeTeam?.name || '?';
+    const away = germanyMatch.awayTeam?.name || '?';
+    const time = germanyMatch.utcDate ? formatTime(new Date(germanyMatch.utcDate)) : '?';
+    const stage = germanyMatch.stage || '';
+    const venue = germanyMatch.venue || '';
+    prompt += `**${home} vs ${away}** · ${time} Uhr · ${stage}${venue ? ' · ' + venue : ''}\n\n`;
+  } else {
+    prompt += `Kein Deutschland-Spiel heute.\n\n`;
+  }
+
+  prompt += `## Alle Spiele heute (${matches.length})\n`;
+  matches.forEach((m, i) => {
+    const home = m.homeTeam?.name || '?';
+    const away = m.awayTeam?.name || '?';
+    const time = m.utcDate ? formatTime(new Date(m.utcDate)) : '?';
+    const isDE = isGermanyMatch(m);
+    prompt += `${i + 1}. ${isDE ? '🇩🇪 ' : ''}**${home} vs ${away}** · ${time} Uhr · ${m.stage || ''}\n`;
+  });
+  prompt += `\n`;
+
+  // Quoten
+  if (oddsData.length > 0) {
+    prompt += `## Aktuelle Bookmaker-Quoten\n`;
+    oddsData.forEach(o => {
+      const home = o.home_team;
+      const away = o.away_team;
+      const eu = o.bookmakers?.find(b => ['bet365', 'tipico', 'unibet', 'pinnacle'].includes(b.key)) || o.bookmakers?.[0];
+      if (!eu) return;
+      const h2h = eu.markets?.find(m => m.key === 'h2h');
+      if (!h2h) return;
+      const o1 = h2h.outcomes.find(x => x.name === home)?.price;
+      const oX = h2h.outcomes.find(x => x.name === 'Draw')?.price;
+      const o2 = h2h.outcomes.find(x => x.name === away)?.price;
+      prompt += `- **${home} vs ${away}** (${eu.title}): 1=${o1?.toFixed(2)} · X=${oX?.toFixed(2)} · 2=${o2?.toFixed(2)}\n`;
+    });
+    prompt += `\n`;
+  } else {
+    prompt += `## Quoten\nKeine Live-Quoten verfügbar. Bitte schätze typische Wettmarkt-Quoten ein basierend auf Team-Stärke.\n\n`;
+  }
+
+  // Wetter
+  if (weatherData?.hourly) {
+    prompt += `## Wetter am Spielort\n`;
+    const temps = weatherData.hourly.temperature_2m || [];
+    const rain = weatherData.hourly.precipitation || [];
+    const wind = weatherData.hourly.windspeed_10m || [];
+    if (temps.length > 0) {
+      const avgTemp = (temps.reduce((a, b) => a + b, 0) / temps.length).toFixed(1);
+      const maxRain = Math.max(...rain).toFixed(1);
+      const avgWind = (wind.reduce((a, b) => a + b, 0) / wind.length).toFixed(1);
+      prompt += `Temperatur: ~${avgTemp}°C · Niederschlag max: ${maxRain}mm · Wind: ~${avgWind} km/h\n\n`;
+    }
+  }
+
+  prompt += `## Deine Aufgabe\n`;
+  prompt += `Erstelle einen Wett-Tipp für heute mit folgender Vorgehensweise:\n\n`;
+  prompt += `1. **Analysiere jedes Spiel** anhand dieser Faktoren:\n`;
+  prompt += `   - Bookmaker-Quoten (Value-Wetten erkennen)\n`;
+  prompt += `   - Form der letzten 5 Spiele beider Teams\n`;
+  prompt += `   - Aufstellung & Verletzungen (recherchiere falls nötig)\n`;
+  prompt += `   - H2H-Historie (direkte Begegnungen)\n`;
+  prompt += `   - Wetter- und Stadioneinflüsse\n\n`;
+  prompt += `2. **Entscheide pro Tag selbst über das Risiko-Level** (konservativ / ausgewogen / risikofreudig) basierend auf der Datenlage:\n`;
+  prompt += `   - Eindeutige Lage → niedrigeres Risiko, mehr Tipps in Kombiwette\n`;
+  prompt += `   - Unsichere Lage → höheres Risiko vermeiden, eventuell nur 1 Tipp\n\n`;
+  prompt += `3. **Erstelle eine 2er–3er Kombiwette**:\n`;
+  prompt += `   - Spiele alle vom heutigen Tag\n`;
+  prompt += `   - Falls Deutschland spielt, möglichst mit Deutschland-Spiel\n`;
+  prompt += `   - Falls Kombi zu riskant: lieber 1 Tipp auf das Deutschland-Spiel\n\n`;
+  prompt += `4. **Antworte exakt in diesem Markdown-Format**:\n\n`;
+  prompt += "```markdown\n";
+  prompt += `# Tipp des Tages\n\n`;
+  prompt += `**Empfehlung:** [Kombiwette / Einzelwette]\n`;
+  prompt += `**Risiko-Level:** [konservativ / ausgewogen / risikofreudig]\n`;
+  prompt += `**Gesamtquote:** ~X.XX\n\n`;
+  prompt += `## Die Wette\n\n`;
+  prompt += `| Spiel | Tipp | Quote |\n`;
+  prompt += `|-------|------|-------|\n`;
+  prompt += `| Team A vs Team B | z.B. "Heimsieg" / "Über 2.5 Tore" | X.XX |\n\n`;
+  prompt += `## Analyse pro Spiel\n\n`;
+  prompt += `### [Spiel 1]\n[Detaillierte Begründung mit Form, H2H, Wetter, etc.]\n\n`;
+  prompt += `### [Spiel 2]\n...\n\n`;
+  prompt += `## Risiko-Einschätzung\n\n`;
+  prompt += `[Begründung für gewähltes Risiko-Level. Welche Faktoren stützen die Wette? Was sind die Risiken?]\n\n`;
+  prompt += `## Alternativ-Tipp\n\n`;
+  prompt += `[Ein sicherer Single-Tipp als Alternative falls Kombiwette nicht gewünscht]\n`;
+  prompt += "```\n\n";
+  prompt += `Sei ehrlich und transparent: Falls die Datenlage schlecht ist, sag das. Falls keine gute Wette möglich ist, empfehle "Heute keinen Tipp".\n`;
+
+  return prompt;
+}
+
+// ============================================================================
+// UI: RENDER
+// ============================================================================
+function renderDateBanner() {
+  const date = state.currentDate;
+  const today = new Date();
+  const isToday = isoDate(date) === isoDate(today);
+
+  document.getElementById('dateLabel').textContent = isToday ? 'Heute' : 'Gewähltes Datum';
+  document.getElementById('dateValue').textContent = formatDate(date);
+
+  const dot = document.getElementById('statusDot');
+  const text = document.getElementById('statusText');
+
+  if (state.matches.length === 0) {
+    dot.className = 'match-status-dot inactive';
+    text.innerHTML = 'Status unbekannt – klicke "Live-Daten abrufen"';
+    return;
+  }
+
+  if (state.germanyMatch) {
+    dot.className = 'match-status-dot active';
+    const home = state.germanyMatch.homeTeam?.name || '?';
+    const away = state.germanyMatch.awayTeam?.name || '?';
+    const time = state.germanyMatch.utcDate ? formatTime(new Date(state.germanyMatch.utcDate)) : '';
+    text.innerHTML = `<strong>${home} vs ${away}</strong> um ${time} Uhr`;
+  } else {
+    dot.className = 'match-status-dot inactive';
+    text.innerHTML = `Kein Deutschland-Spiel – ${state.matches.length} andere Spiele heute`;
+  }
+}
+
+function renderMatches() {
+  const card = document.getElementById('matchesCard');
+  const list = document.getElementById('matchesList');
+
+  if (state.matches.length === 0) {
+    card.style.display = 'none';
+    return;
+  }
+
+  card.style.display = '';
+  list.innerHTML = '';
+
+  state.matches.forEach(m => {
+    const isDE = isGermanyMatch(m);
+    const time = m.utcDate ? formatTime(new Date(m.utcDate)) : '?';
+    const odds = state.oddsData.find(o =>
+      (o.home_team === m.homeTeam?.name && o.away_team === m.awayTeam?.name) ||
+      (o.home_team === m.awayTeam?.name && o.away_team === m.homeTeam?.name)
+    );
+    let oddsHtml = '';
+    if (odds) {
+      const eu = odds.bookmakers?.find(b => ['bet365', 'tipico', 'unibet', 'pinnacle'].includes(b.key)) || odds.bookmakers?.[0];
+      const h2h = eu?.markets?.find(mk => mk.key === 'h2h');
+      if (h2h) {
+        const o1 = h2h.outcomes.find(x => x.name === odds.home_team)?.price;
+        const oX = h2h.outcomes.find(x => x.name === 'Draw')?.price;
+        const o2 = h2h.outcomes.find(x => x.name === odds.away_team)?.price;
+        oddsHtml = `<div class="match-odds">
+          <span class="odd">1: <strong>${o1?.toFixed(2) || '–'}</strong></span>
+          <span class="odd">X: <strong>${oX?.toFixed(2) || '–'}</strong></span>
+          <span class="odd">2: <strong>${o2?.toFixed(2) || '–'}</strong></span>
+        </div>`;
+      }
+    }
+
+    list.innerHTML += `
+      <div class="match-row ${isDE ? 'is-germany' : ''}">
+        <div class="match-row-top">
+          <span class="match-time">${time} Uhr</span>
+          <span class="match-stage">${m.stage || ''}</span>
+        </div>
+        <div class="match-teams">
+          ${isDE ? '🇩🇪 ' : ''}<strong>${m.homeTeam?.name || '?'}</strong>
+          <span class="vs">vs</span>
+          <strong>${m.awayTeam?.name || '?'}</strong>
+        </div>
+        ${oddsHtml}
+      </div>
+    `;
+  });
+
+  document.getElementById('promptPreview').textContent = state.prompt;
+  document.getElementById('pasteCard').style.display = '';
+}
+
+// ============================================================================
+// MARKDOWN PARSING (lightweight)
+// ============================================================================
+function parseMarkdown(md) {
+  if (!md) return '';
+  let html = md;
+
+  // Code blocks
+  html = html.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+  // Headers
+  html = html.replace(/^#### (.*$)/gm, '<h4>$1</h4>');
+  html = html.replace(/^### (.*$)/gm, '<h4>$1</h4>');
+  html = html.replace(/^## (.*$)/gm, '<h3>$1</h3>');
+  html = html.replace(/^# (.*$)/gm, '<h2>$1</h2>');
+
+  // Tables
+  html = html.replace(/^(\|.+\|)\n\|[-:\s|]+\|\n((?:\|.+\|\n?)*)/gm, (m, header, rows) => {
+    const headerCells = header.split('|').slice(1, -1).map(c => `<th>${c.trim()}</th>`).join('');
+    const rowsHtml = rows.trim().split('\n').map(r => {
+      const cells = r.split('|').slice(1, -1).map(c => `<td>${c.trim()}</td>`).join('');
+      return `<tr>${cells}</tr>`;
+    }).join('');
+    return `<table><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+  });
+
+  // Bold & Italic
+  html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // Lists
+  html = html.replace(/^(\s*)-\s+(.+)$/gm, '<li>$2</li>');
+  html = html.replace(/^(\s*)\d+\.\s+(.+)$/gm, '<li>$2</li>');
+  html = html.replace(/(<li>.*?<\/li>(\s*<li>.*?<\/li>)*)/gs, '<ul>$1</ul>');
+
+  // Paragraphs (split on double newline)
+  const blocks = html.split(/\n\n+/);
+  html = blocks.map(b => {
+    if (/^<(h\d|ul|ol|table|pre|li)/.test(b.trim())) return b;
+    if (!b.trim()) return '';
+    return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
+  }).join('\n');
+
+  return html;
+}
+
+function renderAnalysis(raw) {
+  state.analysis = raw;
+  const html = parseMarkdown(raw);
+  document.getElementById('resultContent').innerHTML = html;
+
+  const date = state.currentDate;
+  document.getElementById('resultMeta').innerHTML =
+    `📅 ${formatDate(date)} · 🤖 Claude.ai Analyse`;
+
+  document.getElementById('resultCard').style.display = '';
+
+  // Persistieren
+  const stored = {
+    date: isoDate(date),
+    dateFormatted: formatDate(date),
+    raw,
+    timestamp: Date.now(),
+    germanyMatch: state.germanyMatch ? `${state.germanyMatch.homeTeam?.name} vs ${state.germanyMatch.awayTeam?.name}` : null,
+  };
+  localStorage.setItem(STORAGE_KEYS.lastAnalysis, JSON.stringify(stored));
+
+  setTimeout(() => {
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ============================================================================
+// HISTORY
+// ============================================================================
+function saveToHistory() {
+  if (!state.analysis) return;
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+  const entry = {
+    date: isoDate(state.currentDate),
+    dateFormatted: formatDate(state.currentDate),
+    raw: state.analysis,
+    timestamp: Date.now(),
+    germanyMatch: state.germanyMatch ? `${state.germanyMatch.homeTeam?.name} vs ${state.germanyMatch.awayTeam?.name}` : null,
+  };
+  // Duplikate vermeiden
+  const filtered = history.filter(h => h.date !== entry.date);
+  filtered.unshift(entry);
+  localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(filtered.slice(0, 20)));
+  showToast('Im Verlauf gespeichert ✓');
+  renderHistory();
+}
+
+function renderHistory() {
+  if (localStorage.getItem(STORAGE_KEYS.showHistory) !== 'true') {
+    document.getElementById('historyCard').style.display = 'none';
+    return;
+  }
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+  const card = document.getElementById('historyCard');
+  const list = document.getElementById('historyList');
+
+  if (history.length === 0) {
+    card.style.display = 'none';
+    return;
+  }
+
+  card.style.display = '';
+  list.innerHTML = history.map(h => `
+    <div class="match-row" style="cursor:pointer" onclick="loadHistoryEntry('${h.date}')">
+      <div class="match-row-top">
+        <span class="match-time">${h.dateFormatted}</span>
+        <span class="match-stage">${new Date(h.timestamp).toLocaleTimeString('de-DE', {hour:'2-digit',minute:'2-digit'})}</span>
+      </div>
+      <div class="match-teams" style="font-size:13px;color:#94a3b8">
+        ${h.germanyMatch || 'Kein DE-Spiel'}
+      </div>
+    </div>
+  `).join('');
+}
+
+window.loadHistoryEntry = function(date) {
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+  const entry = history.find(h => h.date === date);
+  if (entry) {
+    renderAnalysis(entry.raw);
+  }
+};
+
+// ============================================================================
+// MAIN FLOW
+// ============================================================================
+async function fetchAllData() {
+  const btn = document.getElementById('fetchBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Lade Daten...';
+
+  try {
+    // 1. Matches
+    const matches = await fetchMatches(state.currentDate);
+    state.matches = matches;
+    state.germanyMatch = matches.find(isGermanyMatch);
+
+    if (matches.length === 0) {
+      showToast('Keine Spiele für diesen Tag gefunden.');
+      btn.disabled = false;
+      btn.innerHTML = '🔄 Erneut versuchen';
+      renderDateBanner();
+      return;
+    }
+
+    // 2. Odds
+    state.oddsData = await fetchOdds();
+
+    // 3. Weather (für Deutschland-Spiel falls vorhanden, sonst erstes Spiel)
+    const refMatch = state.germanyMatch || matches[0];
+    if (refMatch?.venue) {
+      const coords = findVenueCoords(refMatch.venue);
+      state.weatherData = await fetchWeather(coords.lat, coords.lon, state.currentDate);
+    }
+
+    // 4. Prompt
+    state.prompt = generatePrompt();
+
+    // 5. Render
+    renderDateBanner();
+    renderMatches();
+
+    btn.innerHTML = '✓ Daten geladen';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerHTML = '🔄 Daten neu laden';
+    }, 1500);
+
+    showToast(`${matches.length} Spiele geladen ✓`);
+  } catch (e) {
+    console.error(e);
+    showToast(e.message || 'Fehler beim Laden');
+    btn.disabled = false;
+    btn.innerHTML = '🔄 Erneut versuchen';
+  }
+}
+
+async function copyPrompt() {
+  try {
+    await navigator.clipboard.writeText(state.prompt);
+    showToast('Prompt kopiert ✓ Jetzt in Claude.ai einfügen');
+  } catch (e) {
+    showToast('Kopieren fehlgeschlagen – bitte manuell markieren');
+  }
+}
+
+async function sharePrompt() {
+  if (!state.analysis) {
+    showToast('Erst Analyse anzeigen lassen');
+    return;
+  }
+  const text = `🎯 WM 2026 Wett-Tipp für ${formatDate(state.currentDate)}\n\n${state.analysis}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'WM 2026 Wett-Tipp', text });
+    } catch (e) { /* user cancelled */ }
+  } else {
+    await navigator.clipboard.writeText(text);
+    showToast('Analyse kopiert ✓');
+  }
+}
+
+// ============================================================================
+// SETTINGS MODAL
+// ============================================================================
+function openSettings() {
+  document.getElementById('footballDataKey').value = localStorage.getItem(STORAGE_KEYS.footballData) || '';
+  document.getElementById('oddsApiKey').value = localStorage.getItem(STORAGE_KEYS.oddsApi) || '';
+  document.getElementById('showHistoryToggle').checked = localStorage.getItem(STORAGE_KEYS.showHistory) === 'true';
+  document.getElementById('settingsModal').classList.add('active');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('active');
+}
+
+function saveSettings() {
+  localStorage.setItem(STORAGE_KEYS.footballData, document.getElementById('footballDataKey').value.trim());
+  localStorage.setItem(STORAGE_KEYS.oddsApi, document.getElementById('oddsApiKey').value.trim());
+  localStorage.setItem(STORAGE_KEYS.showHistory, document.getElementById('showHistoryToggle').checked);
+  renderHistory();
+  closeSettings();
+  showToast('Einstellungen gespeichert ✓');
+}
+
+// ============================================================================
+// INIT
+// ============================================================================
+function init() {
+  // Initial date setzen
+  document.getElementById('customDate').value = isoDate(state.currentDate);
+  renderDateBanner();
+
+  // Letzte Analyse wiederherstellen
+  const last = localStorage.getItem(STORAGE_KEYS.lastAnalysis);
+  if (last) {
+    try {
+      const data = JSON.parse(last);
+      if (data.date === isoDate(state.currentDate)) {
+        renderAnalysis(data.raw);
+      }
+    } catch (e) {}
+  }
+
+  // History
+  renderHistory();
+
+  // Setup-Check
+  const hasFootballKey = localStorage.getItem(STORAGE_KEYS.footballData);
+  if (!hasFootballKey) {
+    setTimeout(() => {
+      showToast('👋 Erst API-Keys in den Einstellungen eintragen', 4000);
+      openSettings();
+    }, 500);
+  }
+
+  // Event Listeners
+  document.getElementById('fetchBtn').addEventListener('click', fetchAllData);
+  document.getElementById('copyPromptBtn').addEventListener('click', copyPrompt);
+  document.getElementById('openClaudeBtn').addEventListener('click', () => {
+    window.open('https://claude.ai/new', '_blank');
+  });
+  document.getElementById('renderBtn').addEventListener('click', () => {
+    const text = document.getElementById('analysisInput').value.trim();
+    if (!text) { showToast('Bitte erst Antwort einfügen'); return; }
+    renderAnalysis(text);
+  });
+  document.getElementById('shareBtn').addEventListener('click', sharePrompt);
+  document.getElementById('saveBtn').addEventListener('click', saveToHistory);
+
+  document.getElementById('settingsBtn').addEventListener('click', openSettings);
+  document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+  document.getElementById('settingsModal').addEventListener('click', (e) => {
+    if (e.target.id === 'settingsModal') closeSettings();
+  });
+
+  document.getElementById('setCustomDate').addEventListener('click', () => {
+    const val = document.getElementById('customDate').value;
+    if (val) {
+      state.currentDate = new Date(val + 'T12:00:00');
+      state.matches = [];
+      state.germanyMatch = null;
+      state.oddsData = [];
+      state.weatherData = null;
+      document.getElementById('matchesCard').style.display = 'none';
+      document.getElementById('pasteCard').style.display = 'none';
+      document.getElementById('resultCard').style.display = 'none';
+      renderDateBanner();
+      showToast('Datum gesetzt: ' + formatDate(state.currentDate));
+    }
+  });
+
+  document.getElementById('resetDate').addEventListener('click', () => {
+    state.currentDate = new Date();
+    document.getElementById('customDate').value = isoDate(state.currentDate);
+    state.matches = [];
+    state.germanyMatch = null;
+    document.getElementById('matchesCard').style.display = 'none';
+    document.getElementById('pasteCard').style.display = 'none';
+    document.getElementById('resultCard').style.display = 'none';
+    renderDateBanner();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
